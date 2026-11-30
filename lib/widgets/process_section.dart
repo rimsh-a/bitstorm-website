@@ -7,9 +7,8 @@ class ProcessSection extends StatelessWidget {
 
   static const Color background = Color(0xFFF8F7F4);
   static const Color navy = Color(0xFF111827);
-  static const Color blue = Color(0xFF4F7DF3);
-  static const Color teal = Color(0xFF35B8A5);
-  static const Color coral = Color(0xFFE88B72);
+  static const Color orange = Color(0xFFD97745);
+  static const Color lightOrange = Color(0xFFFFEEE5);
 
   static const List<_ProcessStep> steps = [
     _ProcessStep(
@@ -18,7 +17,7 @@ class ProcessSection extends StatelessWidget {
       description:
           'We understand your business, your audience and the goals behind your idea.',
       icon: Icons.lightbulb_outline_rounded,
-      color: blue,
+      color: orange,
     ),
     _ProcessStep(
       number: '02',
@@ -26,7 +25,7 @@ class ProcessSection extends StatelessWidget {
       description:
           'We explore the right strategy, define requirements and plan the best direction.',
       icon: Icons.travel_explore_rounded,
-      color: teal,
+      color: orange,
     ),
     _ProcessStep(
       number: '03',
@@ -34,7 +33,7 @@ class ProcessSection extends StatelessWidget {
       description:
           'We turn ideas into thoughtful designs and build solutions that work.',
       icon: Icons.auto_awesome_rounded,
-      color: coral,
+      color: orange,
     ),
     _ProcessStep(
       number: '04',
@@ -42,7 +41,7 @@ class ProcessSection extends StatelessWidget {
       description:
           'We test, deliver and help your digital product move forward with confidence.',
       icon: Icons.rocket_launch_rounded,
-      color: blue,
+      color: orange,
     ),
   ];
 
@@ -146,13 +145,13 @@ class _SectionHeading extends StatelessWidget {
             vertical: 8,
           ),
           decoration: BoxDecoration(
-            color: const Color(0xFFE9EEFF),
+            color: const Color(0xFFFFEEE5),
             borderRadius: BorderRadius.circular(30),
           ),
           child: const Text(
             'HOW WE WORK',
             style: TextStyle(
-              color: Color(0xFF4F7DF3),
+              color: Color(0xFFD97745),
               fontSize: 11,
               fontWeight: FontWeight.w800,
               letterSpacing: 2,
@@ -172,8 +171,8 @@ class _SectionHeading extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 620),
-          child: Text(
+          constraints: const BoxConstraints(maxWidth: 620),
+          child: const Text(
             'Every great digital experience starts with an idea. '
             'Our process turns that idea into a meaningful solution.',
             textAlign: TextAlign.center,
@@ -318,7 +317,7 @@ class _MobileProcess extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Icon(
                 Icons.south_rounded,
-                color: ProcessSection.steps[i].color,
+                color: ProcessSection.orange,
                 size: 25,
               ),
             ),
@@ -361,7 +360,7 @@ class _SpiralPainter extends CustomPainter {
     final glowPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 12
-      ..color = const Color(0xFF4F7DF3).withOpacity(0.09)
+      ..color = const Color(0xFFD97745).withOpacity(0.09)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12);
 
     final linePaint = Paint()
@@ -369,9 +368,9 @@ class _SpiralPainter extends CustomPainter {
       ..strokeWidth = 3
       ..shader = const LinearGradient(
         colors: [
-          Color(0xFF4F7DF3),
-          Color(0xFF35B8A5),
-          Color(0xFFE88B72),
+          Color(0xFFD97745),
+          Color(0xFFEA986B),
+          Color(0xFFD97745),
         ],
       ).createShader(
         Rect.fromLTWH(0, 0, size.width, size.height),
@@ -380,7 +379,8 @@ class _SpiralPainter extends CustomPainter {
     canvas.drawPath(path, glowPaint);
     canvas.drawPath(path, linePaint);
 
-    final dotPaint = Paint()..color = const Color(0xFF4F7DF3);
+    final dotPaint = Paint()
+      ..color = const Color(0xFFD97745);
 
     for (int i = 0; i < 18; i++) {
       final x = size.width * (0.08 + (i % 6) * 0.16);

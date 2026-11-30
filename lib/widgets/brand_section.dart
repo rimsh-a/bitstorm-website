@@ -24,6 +24,8 @@ class _BrandSectionState extends State<BrandSection>
 
   static const Color background = Color(0xFFF8F9FC);
   static const Color navy = Color(0xFF111827);
+  static const Color orange = Color(0xFFD97745);
+  static const Color lightOrange = Color(0xFFFFEEE5);
 
   final List<_Brand> brands = const [
     _Brand('Web Project 01', 'assets/images/client-abyssal.png'),
@@ -135,13 +137,23 @@ class _BrandSectionState extends State<BrandSection>
           child: Column(
             children: [
               if (widget.showHeader) ...[
-                const Text(
-                  'OUR PORTFOLIO',
-                  style: TextStyle(
-                    color: Color(0xFF4F7DF3),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 2,
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: lightOrange,
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                  child: const Text(
+                    'OUR PORTFOLIO',
+                    style: TextStyle(
+                      color: orange,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 2,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),

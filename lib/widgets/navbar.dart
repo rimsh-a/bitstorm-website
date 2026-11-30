@@ -80,19 +80,40 @@ class NavBar extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                             horizontal: 11,
                           ),
-                          child: TextButton(
-                            onPressed: () => onNavigate(item),
-                            child: Text(
-                              item,
-                              style: TextStyle(
-                                color: item == 'LET’S TALK'
-                                    ? AppTheme.primary
-                                    : AppTheme.navy,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
+                          child: item == 'LET’S TALK'
+    ? ElevatedButton(
+        onPressed: () => onNavigate(item),
+        style: ElevatedButton.styleFrom(
+           backgroundColor: const Color(0xFFD97745),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 22,
+            vertical: 14,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6),
+          ),
+        ),
+        child: const Text(
+          'LET’S TALK',
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      )
+    : TextButton(
+        onPressed: () => onNavigate(item),
+        child: Text(
+          item,
+          style: const TextStyle(
+            color: AppTheme.navy,
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
                         );
                       }).toList(),
                     ),

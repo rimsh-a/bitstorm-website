@@ -14,7 +14,8 @@ class _IndustrySectionState extends State<IndustrySection> {
   static const Color background = Color(0xFFF0F2F5);
   static const Color navy = Color(0xFF111827);
   static const Color muted = Color(0xFF737B89);
-  static const Color accent = Color(0xFFB5D94A);
+  static const Color accent = Color(0xFFD97745);
+  static const Color lightOrange = Color(0xFFFFEEE5);
 
   final List<_Industry> industries = const [
     _Industry(
@@ -360,102 +361,102 @@ class _IndustrySectionState extends State<IndustrySection> {
                 ),
               ),
             ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 12),
-            Text(
-              '$number / 06',
-              style: const TextStyle(
-                color: Colors.black,
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 2,
-              ),
-            ),
-            const SizedBox(height: 30),
-            Text(
-              industry.subtitle,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              industry.title,
-              style: const TextStyle(
-                color: navy,
-                fontSize: 38,
-                fontWeight: FontWeight.w900,
-                height: 1.18,
-                letterSpacing: -1,
-              ),
-            ),
-            const SizedBox(height: 25),
-            Container(
-              width: 60,
-              height: 4,
-              decoration: BoxDecoration(
-                color: accent,
-                borderRadius: BorderRadius.circular(5),
-              ),
-            ),
-            const SizedBox(height: 27),
-            Text(
-              industry.description,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 15,
-                height: 1.9,
-              ),
-            ),
-            const SizedBox(height: 38),
-            const Text(
-              'WHAT WE OFFER',
-              style: TextStyle(
-                color: navy,
-                fontSize: 11,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.8,
-              ),
-            ),
-            const SizedBox(height: 22),
-            ...industry.services.map((service) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 17),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 7,
-                      height: 7,
-                      decoration: const BoxDecoration(
-                        color: accent,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 13),
-                    Expanded(
-                      child: Text(
-                        service,
-                        style: const TextStyle(
-                          color: navy,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 12),
+                Text(
+                  '$number / 06',
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 2,
+                  ),
                 ),
-              );
-            }),
-            const SizedBox(height: 35),
-            _navigation(),
+                const SizedBox(height: 30),
+                Text(
+                  industry.subtitle,
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  industry.title,
+                  style: const TextStyle(
+                    color: navy,
+                    fontSize: 38,
+                    fontWeight: FontWeight.w900,
+                    height: 1.18,
+                    letterSpacing: -1,
+                  ),
+                ),
+                const SizedBox(height: 25),
+                Container(
+                  width: 60,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: accent,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
+                const SizedBox(height: 27),
+                Text(
+                  industry.description,
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 15,
+                    height: 1.9,
+                  ),
+                ),
+                const SizedBox(height: 38),
+                const Text(
+                  'WHAT WE OFFER',
+                  style: TextStyle(
+                    color: navy,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.8,
+                  ),
+                ),
+                const SizedBox(height: 22),
+                ...industry.services.map((service) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 17),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 7,
+                          height: 7,
+                          decoration: const BoxDecoration(
+                            color: accent,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 13),
+                        Expanded(
+                          child: Text(
+                            service,
+                            style: const TextStyle(
+                              color: navy,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+                const SizedBox(height: 35),
+                _navigation(),
+              ],
+            ),
           ],
-        ),
-      ],
-    );
+        );
       },
     );
   }

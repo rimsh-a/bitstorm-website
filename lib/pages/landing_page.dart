@@ -17,6 +17,8 @@ import '../pages/career_page.dart';
 import '../pages/blog_page.dart';
 import '../pages/contact_page.dart';
 
+const Color brandOrange = Color(0xFFD97745);
+
 class LandingPage extends StatelessWidget {
   const LandingPage({super.key});
 
@@ -25,25 +27,25 @@ class LandingPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SelectionArea(
-        child:SingleChildScrollView(
-        child: Column(
-          children: [
-            NavBar(
-              onNavigate: (page) {
-                _handleNavigation(context, page);
-              },
-            ),
-            const HeroSection(),
-            const ServicesSection(),
-            const AboutSection(),
-            const ProcessSection(),
-            const BrandSection(),
-            const IndustrySection(),
-            const WaitingSection(),
-            const FooterSection(),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              NavBar(
+                onNavigate: (page) {
+                  _handleNavigation(context, page);
+                },
+              ),
+              const HeroSection(),
+              const ServicesSection(),
+              const AboutSection(),
+              const ProcessSection(),
+              const BrandSection(),
+              const IndustrySection(),
+              const WaitingSection(),
+              const FooterSection(),
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
@@ -61,55 +63,57 @@ class LandingPage extends StatelessWidget {
           ),
         );
         break;
-        case 'WHAT WE DO':
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) =>  WhatWeDoPage(),
-    ),
-  );
-  break;
-   case 'Community & Values':
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => CommunityPage(),
-    ),
-  );
-  break;
-  case 'Career':
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const CareerPage(),
-    ),
-  );
-  break;
-  case 'Blog':
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => const BlogPage(),
-    ),
-  );
-  break;
-  
-case 'LET’S TALK':
 
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (_) => const LetsTalkPage(),
-    ),
-  );
-  break;
+      case 'WHAT WE DO':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => WhatWeDoPage(),
+          ),
+        );
+        break;
+
+      case 'Community & Values':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CommunityPage(),
+          ),
+        );
+        break;
+
+      case 'Career':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const CareerPage(),
+          ),
+        );
+        break;
+
+      case 'Blog':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const BlogPage(),
+          ),
+        );
+        break;
+
+      case 'LET’S TALK':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const LetsTalkPage(),
+          ),
+        );
+        break;
 
       default:
         break;
     }
   }
 }
-
 
 // =====================================================
 // HERO SECTION - AUTOMATIC SLIDING BACKGROUND
@@ -123,15 +127,12 @@ class HeroSection extends StatefulWidget {
 }
 
 class _HeroSectionState extends State<HeroSection> {
-  static const Color buttonOrange = Color(0xFFD97745);
-
   final PageController _pageController = PageController();
 
   Timer? _slideTimer;
 
   int _currentPage = 0;
 
-  // HERO BACKGROUND IMAGES
   final List<String> heroImages = [
     'assets/images/mind2.jpg',
     'assets/images/hero1.jpg',
@@ -142,7 +143,6 @@ class _HeroSectionState extends State<HeroSection> {
   void initState() {
     super.initState();
 
-    // AUTOMATIC SLIDING EVERY 5 SECONDS
     _slideTimer = Timer.periodic(
       const Duration(seconds: 5),
       (timer) {
@@ -225,7 +225,7 @@ class _HeroSectionState extends State<HeroSection> {
                 ElevatedButton(
                   onPressed: () {},
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: buttonOrange,
+                    backgroundColor: brandOrange,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 30,
@@ -251,7 +251,7 @@ class _HeroSectionState extends State<HeroSection> {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Colors.white,
                     side: const BorderSide(
-                      color: buttonOrange,
+                      color: brandOrange,
                       width: 1.5,
                     ),
                     padding: const EdgeInsets.symmetric(
@@ -283,8 +283,6 @@ class _HeroSectionState extends State<HeroSection> {
           child: Stack(
             fit: StackFit.loose,
             children: [
-
-              // AUTOMATIC SLIDING BACKGROUND IMAGES
               Positioned.fill(
                 child: PageView.builder(
                   controller: _pageController,
@@ -293,8 +291,7 @@ class _HeroSectionState extends State<HeroSection> {
                     _currentPage = index;
                   },
                   itemBuilder: (context, index) {
-                    final imageIndex =
-                        index % heroImages.length;
+                    final imageIndex = index % heroImages.length;
 
                     return Image.asset(
                       heroImages[imageIndex],
@@ -320,7 +317,6 @@ class _HeroSectionState extends State<HeroSection> {
                 ),
               ),
 
-              // DARK OVERLAY
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -329,7 +325,6 @@ class _HeroSectionState extends State<HeroSection> {
                 ),
               ),
 
-              // LEFT TO RIGHT GRADIENT
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -346,7 +341,6 @@ class _HeroSectionState extends State<HeroSection> {
                 ),
               ),
 
-              // HERO CONTENT
               Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(
@@ -375,11 +369,9 @@ class _HeroSectionState extends State<HeroSection> {
   }
 }
 
-
 // =====================================================
 // SERVICES SECTION
 // =====================================================
-
 
 class ServicesSection extends StatelessWidget {
   const ServicesSection({super.key});
@@ -476,14 +468,13 @@ class ServicesSection extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // SECTION LABEL
               Row(
                 children: [
                   Container(
                     width: 30,
                     height: 3,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFD97745),
+                      color: brandOrange,
                       borderRadius: BorderRadius.circular(5),
                     ),
                   ),
@@ -491,7 +482,7 @@ class ServicesSection extends StatelessWidget {
                   const Text(
                     'WHAT WE DO',
                     style: TextStyle(
-                      color: Color(0xFFD97745),
+                      color: brandOrange,
                       fontWeight: FontWeight.w900,
                       fontSize: 12,
                       letterSpacing: 2.5,
@@ -502,7 +493,6 @@ class ServicesSection extends StatelessWidget {
 
               const SizedBox(height: 18),
 
-              // HEADING
               LayoutBuilder(
                 builder: (context, constraints) {
                   final mobile = constraints.maxWidth < 600;
@@ -520,9 +510,7 @@ class ServicesSection extends StatelessWidget {
                         TextSpan(text: 'Ideas. Innovation. '),
                         TextSpan(
                           text: 'Impact.',
-                          style: TextStyle(
-                            color: Color(0xFFD97745),
-                          ),
+                          style: TextStyle(color: brandOrange),
                         ),
                       ],
                     ),
@@ -548,7 +536,6 @@ class ServicesSection extends StatelessWidget {
 
               const SizedBox(height: 42),
 
-              // ORIGINAL RESPONSIVE BENTO GRID
               LayoutBuilder(
                 builder: (context, constraints) {
                   final width = constraints.maxWidth;
@@ -588,7 +575,6 @@ class ServicesSection extends StatelessWidget {
 
                   return Column(
                     children: [
-                      // FIRST ROW - TWO LARGE CARDS
                       SizedBox(
                         height: 440,
                         child: Row(
@@ -610,7 +596,6 @@ class ServicesSection extends StatelessWidget {
 
                       const SizedBox(height: 20),
 
-                      // SECOND ROW - ORIGINAL ARRANGEMENT
                       SizedBox(
                         height: 600,
                         child: Row(
@@ -660,11 +645,9 @@ class ServicesSection extends StatelessWidget {
   }
 }
 
-
 // =====================================================
 // SERVICE DATA
 // =====================================================
-
 
 class ServiceData {
   final String title;
@@ -686,14 +669,9 @@ class ServiceData {
   });
 }
 
-
-
 // =====================================================
 // INTERACTIVE SERVICE CARD
 // =====================================================
-
-
-
 
 class ServiceBentoCard extends StatefulWidget {
   final ServiceData service;
@@ -734,15 +712,13 @@ class _ServiceBentoCardState extends State<ServiceBentoCard> {
           color: const Color(0xFF101C36),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: hovered
-                ? const Color(0xFFD97745)
-                : const Color(0xFFE3E7EF),
+            color: hovered ? brandOrange : const Color(0xFFE3E7EF),
             width: hovered ? 1.6 : 1,
           ),
           boxShadow: [
             BoxShadow(
               color: hovered
-                  ? const Color(0xFFD97745).withOpacity(0.24)
+                  ? brandOrange.withOpacity(0.24)
                   : const Color(0xFF101C36).withOpacity(0.08),
               blurRadius: hovered ? 30 : 15,
               spreadRadius: hovered ? 1 : 0,
@@ -753,7 +729,6 @@ class _ServiceBentoCardState extends State<ServiceBentoCard> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // IMAGE WITH ZOOM
             AnimatedScale(
               scale: hovered ? 1.09 : 1,
               duration: const Duration(milliseconds: 650),
@@ -779,7 +754,6 @@ class _ServiceBentoCardState extends State<ServiceBentoCard> {
               ),
             ),
 
-            // NAVY IMAGE GRADIENT
             AnimatedContainer(
               duration: const Duration(milliseconds: 400),
               decoration: BoxDecoration(
@@ -798,7 +772,6 @@ class _ServiceBentoCardState extends State<ServiceBentoCard> {
               ),
             ),
 
-            // BOTTOM CONTENT
             Positioned(
               left: 19,
               right: 19,
@@ -873,14 +846,9 @@ class _ServiceBentoCardState extends State<ServiceBentoCard> {
   }
 }
 
-
 // =====================================================
 // ABOUT SECTION
 // =====================================================
-
-
-
-
 
 class AboutSection extends StatefulWidget {
   const AboutSection({super.key});
@@ -898,13 +866,11 @@ class _AboutSectionState extends State<AboutSection>
   void initState() {
     super.initState();
 
-    // TAG FLOATING ANIMATION
     _tagController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 5),
     )..repeat();
 
-    // TAG GLOW PULSE
     _glowController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1100),
@@ -940,13 +906,15 @@ class _AboutSectionState extends State<AboutSection>
                   const Text(
                     'WHO WE ARE',
                     style: TextStyle(
-                      color: AppTheme.primary,
+                      color: brandOrange,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 2,
                       fontSize: 12,
                     ),
                   ),
+
                   const SizedBox(height: 18),
+
                   const Text(
                     'Technology that moves your business forward.',
                     style: TextStyle(
@@ -956,7 +924,9 @@ class _AboutSectionState extends State<AboutSection>
                       fontWeight: FontWeight.w800,
                     ),
                   ),
+
                   const SizedBox(height: 20),
+
                   const Text(
                     'At Bitstorm Solutions, we combine creativity, '
                     'technology and expertise to build digital '
@@ -969,10 +939,31 @@ class _AboutSectionState extends State<AboutSection>
                       height: 1.8,
                     ),
                   ),
+
                   const SizedBox(height: 28),
+
                   ElevatedButton(
                     onPressed: () {},
-                    child: const Text('DISCOVER MORE'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: brandOrange,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 26,
+                        vertical: 17,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                    ),
+                    child: const Text(
+                      'DISCOVER MORE',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.7,
+                      ),
+                    ),
                   ),
                 ],
               );
@@ -1009,7 +1000,6 @@ class _AboutSectionState extends State<AboutSection>
                           return Stack(
                             fit: StackFit.expand,
                             children: [
-                              // BACKGROUND IMAGE
                               Image.asset(
                                 'assets/images/new.jpg',
                                 fit: BoxFit.cover,
@@ -1028,7 +1018,6 @@ class _AboutSectionState extends State<AboutSection>
                                 },
                               ),
 
-                              // DARK OVERLAY
                               Container(
                                 decoration: BoxDecoration(
                                   gradient: LinearGradient(
@@ -1043,7 +1032,6 @@ class _AboutSectionState extends State<AboutSection>
                                 ),
                               ),
 
-                              // DEVELOPMENT TAG
                               Positioned(
                                 left: width < 400 ? 12 : 24,
                                 top: 65,
@@ -1060,7 +1048,6 @@ class _AboutSectionState extends State<AboutSection>
                                 ),
                               ),
 
-                              // INNOVATION TAG
                               Positioned(
                                 right: width < 400 ? 12 : 24,
                                 bottom: 65,
@@ -1117,7 +1104,6 @@ class _AboutSectionState extends State<AboutSection>
     );
   }
 
-  // PROMINENT ANIMATED TAG
   Widget _aboutTag(
     IconData icon,
     String title,
@@ -1177,7 +1163,9 @@ class _AboutSectionState extends State<AboutSection>
               size: 23 + pulse * 2,
             ),
           ),
+
           const SizedBox(width: 10),
+
           Text(
             title,
             style: const TextStyle(
@@ -1192,5 +1180,3 @@ class _AboutSectionState extends State<AboutSection>
     );
   }
 }
-
-

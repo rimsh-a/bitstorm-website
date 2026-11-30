@@ -5,7 +5,7 @@ class WaitingSection extends StatelessWidget {
   const WaitingSection({super.key});
 
   static const Color navy = Color(0xFF111827);
-  static const Color accent = Color(0xFFB5D94A);
+  static const Color accent = Color(0xFFD97745);
   static const Color muted = Color(0xFF737B89);
 
   @override
@@ -105,7 +105,7 @@ class WaitingSection extends StatelessWidget {
                             ),
                             child: const Icon(
                               Icons.arrow_outward,
-                              color: navy,
+                              color: Colors.white,
                               size: 32,
                             ),
                           ),
@@ -161,7 +161,7 @@ class WaitingSection extends StatelessWidget {
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: accent,
-                          foregroundColor: navy,
+                          foregroundColor: Colors.white,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 32,
@@ -177,6 +177,7 @@ class WaitingSection extends StatelessWidget {
                             Text(
                               'LET’S TALK',
                               style: TextStyle(
+                                color: Colors.white,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w900,
                                 letterSpacing: 1.5,
@@ -186,6 +187,7 @@ class WaitingSection extends StatelessWidget {
                             Icon(
                               Icons.arrow_forward,
                               size: 19,
+                              color: Colors.white,
                             ),
                           ],
                         ),
@@ -240,6 +242,7 @@ class WaitingSection extends StatelessWidget {
 }
 
 // TEMPORARY CONTACT PAGE
+
 class ContactPage extends StatelessWidget {
   const ContactPage({super.key});
 
